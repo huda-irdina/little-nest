@@ -8,9 +8,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Little Nest 🧸</title>
+<title>Little Nest 💸</title>
 
-<meta name="theme-color" content="#f9e8ed">
+<meta name="theme-color" content="#ead1dc">
+
+<link rel="icon" href="money-icon.svg">
 
 <link rel="apple-touch-icon" href="IMG_3685.jpeg">
 
@@ -18,21 +20,31 @@
 
 :root{
 
-  --pink:#f5dce5;
+  --pink:#ead1dc;
 
-  --rose:#d88da8;
+  --rose:#98566f;
 
-  --bg:#fff9fb;
+  --bg:#fffafc;
 
   --card:#ffffff;
 
-  --text:#67535c;
+  --text:#704958;
 
-  --muted:#a18a94;
+  --muted:#a78b99;
 
   --green:#a8c5ad;
 
-  --border:#f0e4e9;
+  --border:#eadde5;
+
+  --burgundy:#98566f;
+
+  --lavender:#e8def6;
+
+  --mint:#deeee4;
+
+  --butter:#f9edcf;
+
+  --peach:#f7e1d8;
 
 }
 
@@ -52,17 +64,17 @@ body{
 
 header{
 
-  padding:25px 20px 18px;
+  padding:26px 20px 20px;
 
   text-align:center;
 
-  background:linear-gradient(135deg,#f8e3eb,#fff4f7);
+  background:linear-gradient(135deg,#ead1dc,#e8def6,#deeee4,#f9edcf,#f7e1d8);
 
   border-bottom:1px solid var(--border);
 
 }
 
-header h1{margin:0;font-size:26px}
+header h1{margin:0;font-size:27px}
 
 header p{margin:8px 0 0;color:var(--muted);font-size:13px}
 
@@ -106,7 +118,13 @@ nav button{
 
 }
 
-nav button.active{background:var(--rose);color:white}
+nav button.active{
+
+  background:linear-gradient(135deg,#98566f,#b67b94);
+
+  color:white;
+
+}
 
 main{max-width:800px;margin:auto;padding:16px}
 
@@ -148,7 +166,7 @@ h3{font-size:15px;margin:0 0 10px}
 
 .balance-card{
 
-  background:#fff5f8;
+  background:linear-gradient(135deg,#f4dce7,#e8def6);
 
   border-radius:18px;
 
@@ -156,7 +174,11 @@ h3{font-size:15px;margin:0 0 10px}
 
 }
 
-.balance-card.mama{background:#f8f2f5}
+.balance-card.mama{
+
+  background:linear-gradient(135deg,#deeee4,#f9edcf);
+
+}
 
 .balance-card .amount{
 
@@ -190,11 +212,7 @@ input,select,textarea{
 
 textarea{min-height:70px;resize:vertical}
 
-button{
-
-  cursor:pointer;
-
-}
+button{cursor:pointer}
 
 .btn{
 
@@ -206,7 +224,7 @@ button{
 
   border-radius:14px;
 
-  background:var(--rose);
+  background:linear-gradient(135deg,#98566f,#b67b94);
 
   color:white;
 
@@ -220,23 +238,9 @@ button{
 
 .btn.danger{background:#c77d91}
 
-.row{
-
-  display:flex;gap:10px;align-items:center;
-
-}
+.row{display:flex;gap:10px;align-items:center}
 
 .row>*{flex:1;min-width:0}
-
-.progress{
-
-  height:12px;background:#f5e9ed;border-radius:20px;
-
-  overflow:hidden;margin-top:8px;
-
-}
-
-.progress div{height:100%;background:var(--rose);width:0%}
 
 .list-item{
 
@@ -298,6 +302,24 @@ th{font-size:12px;color:var(--muted)}
 
 }
 
+.progress{
+
+  height:12px;background:#f5e9ed;border-radius:20px;
+
+  overflow:hidden;margin-top:8px;
+
+}
+
+.progress div{
+
+  height:100%;
+
+  background:linear-gradient(90deg,#c88ba6,#b9a6db,#a8c5ad,#e9ca88);
+
+  width:0%;
+
+}
+
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 @media(max-width:420px){
@@ -320,7 +342,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 <header>
 
-  <h1>Little Nest 🧸</h1>
+  <h1>Little Nest 💸</h1>
 
   <p>A little space for preparing for our little love & mama 🤍</p>
 
@@ -330,7 +352,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
   <button class="active" onclick="showPage('home',this)">🏡 Home</button>
 
-  <button onclick="showPage('money',this)">💰 Money</button>
+  <button onclick="showPage('money',this)">💸 Money</button>
 
   <button onclick="showPage('shopping',this)">🛍️ Shopping</button>
 
@@ -452,7 +474,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
   <div class="card">
 
-    <h2>Record Money 💰</h2>
+    <h2>Record Money 💸</h2>
 
     <label class="small">Fund</label>
 
@@ -594,13 +616,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
     </select>
 
-    <label class="small">Estimated price (RM)</label>
+    <label class="small">Quantity</label>
 
-    <input id="itemEstimate" type="number" min="0" step="0.01" placeholder="0.00">
+    <input id="itemQuantity" type="number" min="1" step="1" value="1">
 
-    <label class="small">Actual price (RM)</label>
+    <label class="small">Estimated price per item (RM)</label>
 
-    <input id="itemActual" type="number" min="0" step="0.01" placeholder="Leave blank if not purchased">
+    <input id="itemEstimate" type="number" min="0" step="0.01" placeholder="Price for 1 item">
+
+    <label class="small">Actual price per item (RM)</label>
+
+    <input id="itemActual" type="number" min="0" step="0.01" placeholder="Price for 1 item">
 
     <label class="small">Shopping link (optional)</label>
 
@@ -790,6 +816,10 @@ function load(){
 
       if(!data.goals)data.goals={Smol:0,Mama:0};
 
+      if(!data.goals.Smol)data.goals.Smol=0;
+
+      if(!data.goals.Mama)data.goals.Mama=0;
+
     }
 
   }catch(e){}
@@ -942,6 +972,8 @@ function addItem(){
 
   const priority=document.getElementById("itemPriority").value;
 
+  const quantity=Math.max(1,Number(document.getElementById("itemQuantity").value||1));
+
   const estimate=Number(document.getElementById("itemEstimate").value||0);
 
   const actual=document.getElementById("itemActual").value;
@@ -962,7 +994,7 @@ function addItem(){
 
     id:Date.now(),
 
-    name,fund,category,priority,estimate,
+    name,fund,category,priority,quantity,estimate,
 
     actual:actual===""?null:Number(actual),
 
@@ -973,6 +1005,8 @@ function addItem(){
   });
 
   document.getElementById("itemName").value="";
+
+  document.getElementById("itemQuantity").value="1";
 
   document.getElementById("itemEstimate").value="";
 
@@ -1006,7 +1040,7 @@ function updateActual(id,value){
 
   item.actual=value===""?null:Number(value);
 
-  item.status=value!==""?"Purchased":"Pending";
+  if(value!=="")item.status="Purchased";
 
   save();
 
@@ -1142,7 +1176,17 @@ function renderShopping(){
 
   }else{
 
-    list.innerHTML=filtered.map(i=>`
+    list.innerHTML=filtered.map(i=>{
+
+      const qty=Math.max(1,Number(i.quantity||1));
+
+      const estTotal=Number(i.estimate||0)*qty;
+
+      const actTotal=i.actual===null||i.actual===undefined
+
+        ?null:Number(i.actual)*qty;
+
+      return `
 
       <div class="list-item">
 
@@ -1164,9 +1208,13 @@ function renderShopping(){
 
         </div>
 
-        <div class="small">Estimated: ${money(i.estimate)}</div>
+        <div class="small">Quantity: ${qty}</div>
 
-        <label class="small">Actual price (RM)</label>
+        <div class="small">Estimated price per item: ${money(i.estimate)}</div>
+
+        <div><strong>Estimated total: ${money(estTotal)}</strong></div>
+
+        <label class="small">Actual price per item (RM)</label>
 
         <input type="number" min="0" step="0.01"
 
@@ -1174,7 +1222,13 @@ function renderShopping(){
 
           onchange="updateActual(${i.id},this.value)"
 
-          placeholder="Enter actual price">
+          placeholder="Enter actual price per item">
+
+        ${actTotal!==null?`
+
+          <div><strong>Actual total: ${money(actTotal)}</strong></div>
+
+        `:""}
 
         ${i.notes?`<p class="small">${escapeHTML(i.notes)}</p>`:""}
 
@@ -1188,13 +1242,19 @@ function renderShopping(){
 
       </div>
 
-    `).join("");
+      `;
+
+    }).join("");
 
   }
 
-  const est=data.items.reduce((s,i)=>s+Number(i.estimate||0),0);
+  const est=data.items.reduce((s,i)=>
 
-  const act=data.items.reduce((s,i)=>s+Number(i.actual||0),0);
+    s+Number(i.estimate||0)*Math.max(1,Number(i.quantity||1)),0);
+
+  const act=data.items.reduce((s,i)=>
+
+    s+Number(i.actual||0)*Math.max(1,Number(i.quantity||1)),0);
 
   document.getElementById("estimatedTotal").textContent=money(est);
 
@@ -1292,7 +1352,7 @@ function exportData(){
 
   a.click();
 
-  URL.revokeObjectURL(url);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 
 }
 

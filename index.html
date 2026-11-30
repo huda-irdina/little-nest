@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Little Nest 🧸</title>
+
+<meta name="theme-color" content="#f9e8ed">
+
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+
+<style>
+
+:root{
+
+  --pink:#f5dce5;
+
+  --rose:#d88da8;
+
+  --bg:#fff9fb;
+
+  --card:#ffffff;
+
+  --text:#67535c;
+
+  --muted:#a18a94;
+
+  --green:#a8c5ad;
+
+  --border:#f0e4e9;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+}
+
+header{
+
+  padding:25px 20px 18px;
+
+  text-align:center;
+
+  background:linear-gradient(135deg,#f8e3eb,#fff4f7);
+
+  border-bottom:1px solid var(--border);
+
+}
+
+header h1{margin:0;font-size:26px}
+
+header p{margin:8px 0 0;color:var(--muted);font-size:13px}
+
+nav{
+
+  display:flex;
+
+  overflow-x:auto;
+
+  gap:8px;
+
+  padding:12px;
+
+  background:#fff;
+
+  position:sticky;
+
+  top:0;
+
+  z-index:5;
+
+  border-bottom:1px solid var(--border);
+
+}
+
+nav button{
+
+  flex-shrink:0;
+
+  border:0;
+
+  padding:10px 15px;
+
+  border-radius:20px;
+
+  background:#f8edf1;
+
+  color:var(--text);
+
+  font-weight:600;
+
+}
+
+nav button.active{background:var(--rose);color:white}
+
+main{max-width:800px;margin:auto;padding:16px}
+
+.page{display:none}
+
+.page.active{display:block}
+
+.card{
+
+  background:var(--card);
+
+  border:1px solid var(--border);
+
+  border-radius:20px;
+
+  padding:18px;
+
+  margin-bottom:15px;
+
+  box-shadow:0 3px 12px rgba(215,170,188,.08);
+
+}
+
+h2{font-size:18px;margin:0 0 14px}
+
+h3{font-size:15px;margin:0 0 10px}
+
+.small{font-size:12px;color:var(--muted)}
+
+.balance-grid{
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:12px;
+
+}
+
+.balance-card{
+
+  background:#fff5f8;
+
+  border-radius:18px;
+
+  padding:16px;
+
+}
+
+.balance-card.mama{background:#f8f2f5}
+
+.balance-card .amount{
+
+  font-size:22px;font-weight:700;margin-top:8px;
+
+  overflow-wrap:anywhere;
+
+}
+
+.balance-card .label{font-size:13px}
+
+input,select,textarea{
+
+  width:100%;
+
+  padding:12px;
+
+  margin:6px 0;
+
+  border:1px solid var(--border);
+
+  border-radius:12px;
+
+  background:#fff;
+
+  color:var(--text);
+
+  font:inherit;
+
+}
+
+textarea{min-height:70px;resize:vertical}
+
+button{
+
+  cursor:pointer;
+
+}
+
+.btn{
+
+  width:100%;
+
+  padding:12px;
+
+  border:0;
+
+  border-radius:14px;
+
+  background:var(--rose);
+
+  color:white;
+
+  font-weight:700;
+
+  margin-top:8px;
+
+}
+
+.btn.secondary{background:#f2e5ea;color:var(--text)}
+
+.btn.danger{background:#c77d91}
+
+.row{
+
+  display:flex;gap:10px;align-items:center;
+
+}
+
+.row>*{flex:1;min-width:0}
+
+.progress{
+
+  height:12px;background:#f5e9ed;border-radius:20px;
+
+  overflow:hidden;margin-top:8px;
+
+}
+
+.progress div{height:100%;background:var(--rose);width:0%}
+
+.list-item{
+
+  border:1px solid var(--border);
+
+  border-radius:14px;
+
+  padding:12px;
+
+  margin:8px 0;
+
+  background:#fffdfd;
+
+}
+
+.item-top{display:flex;justify-content:space-between;gap:10px}
+
+.item-title{font-weight:700}
+
+.item-meta{font-size:12px;color:var(--muted);margin-top:5px}
+
+.tag{
+
+  display:inline-block;padding:4px 8px;border-radius:10px;
+
+  font-size:11px;background:#f8e9ef;margin:3px 2px;
+
+}
+
+.tag.green{background:#e6f1e8}
+
+.tag.yellow{background:#fff2d9}
+
+.tag.gray{background:#eee9ed}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+
+th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--border)}
+
+th{font-size:12px;color:var(--muted)}
+
+.table-wrap{overflow-x:auto}
+
+.empty{text-align:center;padding:25px;color:var(--muted)}
+
+.remove{
+
+  border:0;background:#f8e5eb;color:#a45d76;
+
+  border-radius:10px;padding:7px 10px;
+
+}
+
+.link{
+
+  display:inline-block;margin-top:8px;
+
+  color:#b36d89;font-size:13px;
+
+}
+
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+
+@media(max-width:420px){
+
+  main{padding:12px}
+
+  .balance-grid{gap:8px}
+
+  .balance-card{padding:12px}
+
+  .balance-card .amount{font-size:19px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>Little Nest 🧸</h1>
+
+  <p>A little space for preparing for our little love & mama 🤍</p>
+
+</header>
+
+<nav>
+
+  <button class="active" onclick="showPage('home',this)">🏡 Home</button>
+
+  <button onclick="showPage('money',this)">💰 Money</button>
+
+  <button onclick="showPage('shopping',this)">🛍️ Shopping</button>
+
+  <button onclick="showPage('savings',this)">🌷 Savings</button>
+
+  <button onclick="showPage('settings',this)">⚙️ Settings</button>
+
+</nav>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+  <div class="card">
+
+    <h2>Our Little Funds 🤍</h2>
+
+    <div class="balance-grid">
+
+      <div class="balance-card">
+
+        <div class="label">🍼 Smol Fund</div>
+
+        <div class="amount" id="babyBalance">RM 0.00</div>
+
+        <div class="small">For our little one</div>
+
+      </div>
+
+      <div class="balance-card mama">
+
+        <div class="label">🤍 Mama Fund</div>
+
+        <div class="amount" id="mamaBalance">RM 0.00</div>
+
+        <div class="small">For mama's needs</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Little Nest Overview 🌷</h2>
+
+    <div class="row">
+
+      <div>
+
+        <div class="small">Total money in</div>
+
+        <h3 id="totalIn">RM 0.00</h3>
+
+      </div>
+
+      <div>
+
+        <div class="small">Total money out</div>
+
+        <h3 id="totalOut">RM 0.00</h3>
+
+      </div>
+
+    </div>
+
+    <div class="small">Combined available balance</div>
+
+    <h2 id="totalBalance">RM 0.00</h2>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Shopping Progress 🛍️</h2>
+
+    <div class="row">
+
+      <div>
+
+        <div class="small">Items planned</div>
+
+        <h3 id="plannedCount">0</h3>
+
+      </div>
+
+      <div>
+
+        <div class="small">Items purchased</div>
+
+        <h3 id="boughtCount">0</h3>
+
+      </div>
+
+    </div>
+
+    <div class="progress"><div id="shoppingProgress"></div></div>
+
+    <p class="small" id="shoppingProgressText">0% completed</p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Recently Added 💌</h2>
+
+    <div id="recentTransactions"></div>
+
+  </div>
+
+</section>
+
+<!-- MONEY -->
+
+<section id="money" class="page">
+
+  <div class="card">
+
+    <h2>Record Money 💰</h2>
+
+    <label class="small">Fund</label>
+
+    <select id="fund">
+
+      <option value="Smol">🍼 Smol</option>
+
+      <option value="Mama">🤍 Mama</option>
+
+    </select>
+
+    <label class="small">Transaction type</label>
+
+    <select id="type">
+
+      <option value="in">Money In (+)</option>
+
+      <option value="out">Money Out (-)</option>
+
+    </select>
+
+    <label class="small">Description</label>
+
+    <input id="description" placeholder="e.g. Monthly savings">
+
+    <label class="small">Amount (RM)</label>
+
+    <input id="amount" type="number" min="0" step="0.01" placeholder="0.00">
+
+    <label class="small">Date</label>
+
+    <input id="date" type="date">
+
+    <label class="small">Notes (optional)</label>
+
+    <textarea id="notes" placeholder="Add a little note..."></textarea>
+
+    <button class="btn" onclick="addTransaction()">Add Transaction ✨</button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Fund Balances</h2>
+
+    <div class="balance-grid">
+
+      <div class="balance-card">
+
+        <div class="label">🍼 Smol</div>
+
+        <div class="amount" id="moneyBaby">RM 0.00</div>
+
+      </div>
+
+      <div class="balance-card mama">
+
+        <div class="label">🤍 Mama</div>
+
+        <div class="amount" id="moneyMama">RM 0.00</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Transaction History</h2>
+
+    <div id="transactionHistory"></div>
+
+  </div>
+
+</section>
+
+<!-- SHOPPING -->
+
+<section id="shopping" class="page">
+
+  <div class="card">
+
+    <h2>Add Shopping Item 🛍️</h2>
+
+    <label class="small">Item name</label>
+
+    <input id="itemName" placeholder="e.g. Baby cot">
+
+    <label class="small">For</label>
+
+    <select id="itemFund">
+
+      <option value="Smol">🍼 Smol</option>
+
+      <option value="Mama">🤍 Mama</option>
+
+    </select>
+
+    <label class="small">Category</label>
+
+    <select id="itemCategory">
+
+      <option>Nursery</option>
+
+      <option>Feeding</option>
+
+      <option>Diapering</option>
+
+      <option>Clothing</option>
+
+      <option>Travel</option>
+
+      <option>Bath & Care</option>
+
+      <option>Health</option>
+
+      <option>Hospital Bag</option>
+
+      <option>Postpartum</option>
+
+      <option>Breastfeeding</option>
+
+      <option>Personal Care</option>
+
+      <option>Other</option>
+
+    </select>
+
+    <label class="small">Priority</label>
+
+    <select id="itemPriority">
+
+      <option>Must Have</option>
+
+      <option>Nice to Have</option>
+
+      <option>Optional</option>
+
+    </select>
+
+    <label class="small">Estimated price (RM)</label>
+
+    <input id="itemEstimate" type="number" min="0" step="0.01" placeholder="0.00">
+
+    <label class="small">Actual price (RM)</label>
+
+    <input id="itemActual" type="number" min="0" step="0.01" placeholder="Leave blank if not purchased">
+
+    <label class="small">Shopping link (optional)</label>
+
+    <input id="itemLink" type="url" placeholder="https://...">
+
+    <label class="small">Notes</label>
+
+    <textarea id="itemNotes" placeholder="Size, colour, details..."></textarea>
+
+    <button class="btn" onclick="addItem()">Add to Shopping List 🤍</button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Shopping List</h2>
+
+    <select id="filterFund" onchange="renderShopping()">
+
+      <option value="All">All items</option>
+
+      <option value="Smol">🍼 Smol</option>
+
+      <option value="Mama">🤍 Mama</option>
+
+    </select>
+
+    <select id="filterStatus" onchange="renderShopping()">
+
+      <option value="All">All statuses</option>
+
+      <option value="Pending">Pending</option>
+
+      <option value="Purchased">Purchased</option>
+
+    </select>
+
+    <div id="shoppingList"></div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Shopping Cost Summary</h2>
+
+    <div class="row">
+
+      <div>
+
+        <div class="small">Estimated total</div>
+
+        <h3 id="estimatedTotal">RM 0.00</h3>
+
+      </div>
+
+      <div>
+
+        <div class="small">Actual total</div>
+
+        <h3 id="actualTotal">RM 0.00</h3>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SAVINGS -->
+
+<section id="savings" class="page">
+
+  <div class="card">
+
+    <h2>Savings Goals 🌷</h2>
+
+    <p class="small">Set a savings target for each fund.</p>
+
+    <label class="small">🍼 Smol savings target (RM)</label>
+
+    <input id="goalBaby" type="number" min="0" step="0.01" placeholder="0.00">
+
+    <label class="small">🤍 Mama savings target (RM)</label>
+
+    <input id="goalMama" type="number" min="0" step="0.01" placeholder="0.00">
+
+    <button class="btn" onclick="saveGoals()">Save Goals ✨</button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>🍼 Smol's Savings</h2>
+
+    <p>Saved: <strong id="babyGoalSaved">RM 0.00</strong></p>
+
+    <p>Target: <strong id="babyGoalTarget">RM 0.00</strong></p>
+
+    <div class="progress"><div id="babyGoalProgress"></div></div>
+
+    <p class="small" id="babyGoalPercent">0%</p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>🤍 Mama's Savings</h2>
+
+    <p>Saved: <strong id="mamaGoalSaved">RM 0.00</strong></p>
+
+    <p>Target: <strong id="mamaGoalTarget">RM 0.00</strong></p>
+
+    <div class="progress"><div id="mamaGoalProgress"></div></div>
+
+    <p class="small" id="mamaGoalPercent">0%</p>
+
+  </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+  <div class="card">
+
+    <h2>Settings ⚙️</h2>
+
+    <p class="small">Your data is saved in this browser on this device.</p>
+
+    <button class="btn secondary" onclick="exportData()">Download Backup 📥</button>
+
+    <button class="btn secondary" onclick="importData()">Import Backup 📤</button>
+
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImport(event)">
+
+    <button class="btn secondary" onclick="resetData()">Reset All Data</button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>About Little Nest 🧸</h2>
+
+    <p>Little Nest is your personal mama and baby budget planner.</p>
+
+    <p class="small">Designed with love for the little things, the big things, and everything in between.</p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  Made with love for mama & baby 🧸🤍
+
+</footer>
+
+<script>
+
+const KEY="littleNestData_v1";
+
+let data={
+
+  transactions:[],
+
+  items:[],
+
+  goals:{Smol:0,Mama:0}
+
+};
+
+function load(){
+
+  try{
+
+    const saved=localStorage.getItem(KEY);
+
+    if(saved){
+
+      const parsed=JSON.parse(saved);
+
+      data={...data,...parsed};
+
+      if(!data.goals)data.goals={Smol:0,Mama:0};
+
+    }
+
+  }catch(e){}
+
+}
+
+function save(){
+
+  localStorage.setItem(KEY,JSON.stringify(data));
+
+  renderAll();
+
+}
+
+function money(n){
+
+  return "RM "+Number(n||0).toLocaleString("en-MY",{
+
+    minimumFractionDigits:2,
+
+    maximumFractionDigits:2
+
+  });
+
+}
+
+function escapeHTML(str){
+
+  return String(str??"").replace(/[&<>"']/g,c=>({
+
+    "&":"&amp;",
+
+    "<":"&lt;",
+
+    ">":"&gt;",
+
+    '"':"&quot;",
+
+    "'":"&#39;"
+
+  }[c]));
+
+}
+
+function balances(){
+
+  let b={Smol:0,Mama:0};
+
+  data.transactions.forEach(t=>{
+
+    if(t.type==="in")b[t.fund]+=Number(t.amount);
+
+    else b[t.fund]-=Number(t.amount);
+
+  });
+
+  return b;
+
+}
+
+function totals(){
+
+  let tin=0,tout=0;
+
+  data.transactions.forEach(t=>{
+
+    if(t.type==="in")tin+=Number(t.amount);
+
+    else tout+=Number(t.amount);
+
+  });
+
+  return {tin,tout};
+
+}
+
+function showPage(page,btn){
+
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+  btn.classList.add("active");
+
+  renderAll();
+
+}
+
+function addTransaction(){
+
+  const fund=document.getElementById("fund").value;
+
+  const type=document.getElementById("type").value;
+
+  const description=document.getElementById("description").value.trim();
+
+  const amount=Number(document.getElementById("amount").value);
+
+  const date=document.getElementById("date").value;
+
+  const notes=document.getElementById("notes").value.trim();
+
+  if(!description||amount<=0||!date){
+
+    alert("Please fill in the description, amount and date.");
+
+    return;
+
+  }
+
+  data.transactions.unshift({
+
+    id:Date.now(),
+
+    fund,type,description,amount,date,notes
+
+  });
+
+  document.getElementById("description").value="";
+
+  document.getElementById("amount").value="";
+
+  document.getElementById("notes").value="";
+
+  save();
+
+}
+
+function deleteTransaction(id){
+
+  if(confirm("Delete this transaction?")){
+
+    data.transactions=data.transactions.filter(t=>t.id!==id);
+
+    save();
+
+  }
+
+}
+
+function addItem(){
+
+  const name=document.getElementById("itemName").value.trim();
+
+  const fund=document.getElementById("itemFund").value;
+
+  const category=document.getElementById("itemCategory").value;
+
+  const priority=document.getElementById("itemPriority").value;
+
+  const estimate=Number(document.getElementById("itemEstimate").value||0);
+
+  const actual=document.getElementById("itemActual").value;
+
+  const link=document.getElementById("itemLink").value.trim();
+
+  const notes=document.getElementById("itemNotes").value.trim();
+
+  if(!name){
+
+    alert("Please enter an item name.");
+
+    return;
+
+  }
+
+  data.items.unshift({
+
+    id:Date.now(),
+
+    name,fund,category,priority,estimate,
+
+    actual:actual===""?null:Number(actual),
+
+    link,notes,
+
+    status:actual!==""?"Purchased":"Pending"
+
+  });
+
+  document.getElementById("itemName").value="";
+
+  document.getElementById("itemEstimate").value="";
+
+  document.getElementById("itemActual").value="";
+
+  document.getElementById("itemLink").value="";
+
+  document.getElementById("itemNotes").value="";
+
+  save();
+
+}
+
+function updateItemStatus(id){
+
+  const item=data.items.find(i=>i.id===id);
+
+  if(!item)return;
+
+  item.status=item.status==="Purchased"?"Pending":"Purchased";
+
+  save();
+
+}
+
+function updateActual(id,value){
+
+  const item=data.items.find(i=>i.id===id);
+
+  if(!item)return;
+
+  item.actual=value===""?null:Number(value);
+
+  item.status=value!==""?"Purchased":"Pending";
+
+  save();
+
+}
+
+function deleteItem(id){
+
+  if(confirm("Remove this item from the shopping list?")){
+
+    data.items=data.items.filter(i=>i.id!==id);
+
+    save();
+
+  }
+
+}
+
+function saveGoals(){
+
+  data.goals.Smol=Number(document.getElementById("goalBaby").value||0);
+
+  data.goals.Mama=Number(document.getElementById("goalMama").value||0);
+
+  save();
+
+  alert("Savings goals saved 🤍");
+
+}
+
+function goalProgress(balance,target){
+
+  if(target<=0)return 0;
+
+  return Math.min(100,Math.max(0,(balance/target)*100));
+
+}
+
+function renderTransactions(){
+
+  const hist=document.getElementById("transactionHistory");
+
+  const recent=document.getElementById("recentTransactions");
+
+  if(!data.transactions.length){
+
+    hist.innerHTML='<div class="empty">No transactions yet 🌷</div>';
+
+    recent.innerHTML='<div class="empty">Your little financial journey starts here 🤍</div>';
+
+    return;
+
+  }
+
+  hist.innerHTML='<div class="table-wrap"><table><thead><tr><th>Date</th><th>Fund</th><th>Details</th><th>Amount</th><th></th></tr></thead><tbody>'+
+
+  data.transactions.map(t=>`
+
+    <tr>
+
+      <td>${escapeHTML(t.date)}</td>
+
+      <td>${t.fund==="Smol"?"🍼":"🤍"}</td>
+
+      <td>
+
+        ${escapeHTML(t.description)}
+
+        <div class="small">${escapeHTML(t.notes||"")}</div>
+
+      </td>
+
+      <td style="color:${t.type==="in"?"#759d7d":"#c17b91"}">
+
+        ${t.type==="in"?"+":"-"}${money(t.amount)}
+
+      </td>
+
+      <td><button class="remove" onclick="deleteTransaction(${t.id})">×</button></td>
+
+    </tr>
+
+  `).join("")+
+
+  '</tbody></table></div>';
+
+  recent.innerHTML=data.transactions.slice(0,5).map(t=>`
+
+    <div class="list-item">
+
+      <div class="item-top">
+
+        <div>
+
+          <div class="item-title">${t.fund==="Smol"?"🍼":"🤍"} ${escapeHTML(t.description)}</div>
+
+          <div class="item-meta">${escapeHTML(t.date)} · ${t.fund}</div>
+
+        </div>
+
+        <strong style="color:${t.type==="in"?"#759d7d":"#c17b91"}">
+
+          ${t.type==="in"?"+":"-"}${money(t.amount)}
+
+        </strong>
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+}
+
+function renderShopping(){
+
+  const list=document.getElementById("shoppingList");
+
+  const ff=document.getElementById("filterFund").value;
+
+  const fs=document.getElementById("filterStatus").value;
+
+  const filtered=data.items.filter(i=>
+
+    (ff==="All"||i.fund===ff)&&
+
+    (fs==="All"||i.status===fs)
+
+  );
+
+  if(!filtered.length){
+
+    list.innerHTML='<div class="empty">No items found. Add something to your list 🧸</div>';
+
+  }else{
+
+    list.innerHTML=filtered.map(i=>`
+
+      <div class="list-item">
+
+        <div class="item-top">
+
+          <div>
+
+            <div class="item-title">${escapeHTML(i.name)}</div>
+
+            <div class="item-meta">${i.fund==="Smol"?"🍼 Smol":"🤍 Mama"} · ${escapeHTML(i.category)}</div>
+
+            <span class="tag ${i.priority==="Must Have"?"yellow":"gray"}">${escapeHTML(i.priority)}</span>
+
+            <span class="tag ${i.status==="Purchased"?"green":"gray"}">${escapeHTML(i.status)}</span>
+
+          </div>
+
+          <button class="remove" onclick="deleteItem(${i.id})">×</button>
+
+        </div>
+
+        <div class="small">Estimated: ${money(i.estimate)}</div>
+
+        <label class="small">Actual price (RM)</label>
+
+        <input type="number" min="0" step="0.01"
+
+          value="${i.actual===null||i.actual===undefined?"":i.actual}"
+
+          onchange="updateActual(${i.id},this.value)"
+
+          placeholder="Enter actual price">
+
+        ${i.notes?`<p class="small">${escapeHTML(i.notes)}</p>`:""}
+
+        ${i.link?`<a class="link" href="${escapeHTML(i.link)}" target="_blank" rel="noopener noreferrer">🔗 Open shopping/reference link</a>`:""}
+
+        <button class="btn secondary" onclick="updateItemStatus(${i.id})">
+
+          ${i.status==="Purchased"?"Mark as Pending":"Mark as Purchased"}
+
+        </button>
+
+      </div>
+
+    `).join("");
+
+  }
+
+  const est=data.items.reduce((s,i)=>s+Number(i.estimate||0),0);
+
+  const act=data.items.reduce((s,i)=>s+Number(i.actual||0),0);
+
+  document.getElementById("estimatedTotal").textContent=money(est);
+
+  document.getElementById("actualTotal").textContent=money(act);
+
+}
+
+function renderGoals(){
+
+  const b=balances();
+
+  const gb=Number(data.goals.Smol||0);
+
+  const gm=Number(data.goals.Mama||0);
+
+  document.getElementById("goalBaby").value=gb;
+
+  document.getElementById("goalMama").value=gm;
+
+  document.getElementById("babyGoalSaved").textContent=money(b.Smol);
+
+  document.getElementById("babyGoalTarget").textContent=money(gb);
+
+  document.getElementById("mamaGoalSaved").textContent=money(b.Mama);
+
+  document.getElementById("mamaGoalTarget").textContent=money(gm);
+
+  const pb=goalProgress(b.Smol,gb);
+
+  const pm=goalProgress(b.Mama,gm);
+
+  document.getElementById("babyGoalProgress").style.width=pb+"%";
+
+  document.getElementById("mamaGoalProgress").style.width=pm+"%";
+
+  document.getElementById("babyGoalPercent").textContent=pb.toFixed(1)+"% achieved";
+
+  document.getElementById("mamaGoalPercent").textContent=pm.toFixed(1)+"% achieved";
+
+}
+
+function renderAll(){
+
+  const b=balances();
+
+  const t=totals();
+
+  document.getElementById("babyBalance").textContent=money(b.Smol);
+
+  document.getElementById("mamaBalance").textContent=money(b.Mama);
+
+  document.getElementById("moneyBaby").textContent=money(b.Smol);
+
+  document.getElementById("moneyMama").textContent=money(b.Mama);
+
+  document.getElementById("totalIn").textContent=money(t.tin);
+
+  document.getElementById("totalOut").textContent=money(t.tout);
+
+  document.getElementById("totalBalance").textContent=money(b.Smol+b.Mama);
+
+  const bought=data.items.filter(i=>i.status==="Purchased").length;
+
+  const total=data.items.length;
+
+  const percent=total?bought/total*100:0;
+
+  document.getElementById("plannedCount").textContent=total;
+
+  document.getElementById("boughtCount").textContent=bought;
+
+  document.getElementById("shoppingProgress").style.width=percent+"%";
+
+  document.getElementById("shoppingProgressText").textContent=percent.toFixed(0)+"% completed";
+
+  renderTransactions();
+
+  renderShopping();
+
+  renderGoals();
+
+}
+
+function exportData(){
+
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+
+  const url=URL.createObjectURL(blob);
+
+  const a=document.createElement("a");
+
+  a.href=url;
+
+  a.download="little-nest-backup.json";
+
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+}
+
+function importData(){
+
+  document.getElementById("importFile").click();
+
+}
+
+function handleImport(event){
+
+  const file=event.target.files[0];
+
+  if(!file)return;
+
+  const reader=new FileReader();
+
+  reader.onload=function(){
+
+    try{
+
+      const imported=JSON.parse(reader.result);
+
+      if(!imported.transactions||!imported.items){
+
+        alert("This doesn't appear to be a Little Nest backup.");
+
+        return;
+
+      }
+
+      data=imported;
+
+      if(!data.goals)data.goals={Smol:0,Mama:0};
+
+      save();
+
+      alert("Backup restored successfully 🤍");
+
+    }catch(e){
+
+      alert("Unable to import this backup.");
+
+    }
+
+  };
+
+  reader.readAsText(file);
+
+}
+
+function resetData(){
+
+  if(confirm("Are you sure? This will delete all your Little Nest data on this browser.")){
+
+    if(confirm("Please confirm one more time. Have you downloaded a backup?")){
+
+      data={transactions:[],items:[],goals:{Smol:0,Mama:0}};
+
+      save();
+
+    }
+
+  }
+
+}
+
+load();
+
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+
+renderAll();
+
+</script>
+
+</body>
+
+</html>

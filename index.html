@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#edf1e8"><title>Little Nest</title>
+<style>
+:root{--bg:#f4f6f0;--panel:#fff;--sage:#82947a;--sage2:#dfe8d9;--deep:#405444;--ink:#29352c;--muted:#7d897d;--line:#e5eae1;--gold:#c6a878;--shadow:0 8px 28px #43513b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.side{width:226px;background:#e9eee4;border-right:1px solid #dce4d8;padding:25px 16px;display:flex;flex-direction:column;gap:25px;flex-shrink:0}.brand{padding:4px 10px}.brand strong{font:600 25px Georgia,serif;color:var(--deep)}.brand small{display:block;color:var(--muted);letter-spacing:.04em;margin-top:3px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:12px;color:#647363;font-weight:600}.nav button.active,.nav button:hover{background:#fff;color:var(--deep);box-shadow:var(--shadow)}.side-note{margin-top:auto;background:#fff9;border-radius:14px;padding:13px;color:#738071;font-size:12px}.main{min-width:0;flex:1;padding:28px clamp(16px,3vw,42px) 45px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.eyebrow{color:var(--sage);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.top h1{font:600 29px Georgia,serif;margin:3px 0 0;color:var(--deep)}.save{font-size:12px;color:var(--muted);background:#fff;padding:8px 12px;border-radius:30px;border:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:19px}.stat .label{font-size:12px;color:var(--muted);font-weight:600}.stat .value{font:600 25px Georgia,serif;color:var(--deep);margin:8px 0 4px}.stat small{color:#91a08f}.dashboard{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:16px}.panel{padding:20px}.panel h3{font:600 18px Georgia,serif;color:var(--deep);margin:0 0 15px}.chart-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.donut{width:164px;height:164px;border-radius:50%;background:conic-gradient(var(--sage) 0 75%,#d9bd91 75% 95%,#dce4d8 95% 100%);position:relative;flex-shrink:0}.donut:after{content:"";position:absolute;inset:28px;background:white;border-radius:50%}.legend{display:grid;gap:12px}.legend div{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.legend b{display:block;color:var(--ink);font-size:15px}.progress{height:8px;background:#edf1e9;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--sage);width:0}.progress-row{display:flex;justify-content:space-between;margin:15px 0 7px;font-size:12px;color:var(--muted)}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.pill{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 13px;color:#637263;font-size:12px;font-weight:600}.pill.active{background:var(--deep);color:#fff;border-color:var(--deep)}.search{margin-left:auto;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:white;min-width:170px;max-width:100%}.tablebox{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}.sheet{border-collapse:separate;border-spacing:0;width:100%;min-width:850px;font-size:12px}.sheet th{position:sticky;top:0;background:#edf2e9;color:#5e715e;text-align:left;font-size:10px;letter-spacing:.07em;padding:11px 10px;border-bottom:1px solid #dfe7dc;white-space:nowrap}.sheet td{border-bottom:1px solid #edf0eb;border-right:1px solid #f0f2ef;padding:0;vertical-align:middle}.sheet tr:last-child td{border-bottom:0}.sheet .num{width:42px;text-align:center;color:#9aa497}.sheet input{width:100%;min-width:0;border:0;outline:0;padding:10px 9px;background:transparent;color:var(--ink);font-size:12px}.sheet input:focus{background:#f3f7ef;box-shadow:inset 0 0 0 1px #9cad92}.sheet .iteminput{min-width:190px;font-weight:600}.sheet .brandinput{min-width:145px}.sheet .qtyinput{min-width:90px}.sheet .priceinput{min-width:88px;text-align:right}.section-row td{background:#f7f9f5;color:var(--deep);font-weight:700;letter-spacing:.05em;padding:10px 12px}.subtotal td{background:#f7f9f5;padding:10px;font-weight:700;color:var(--deep)}.subtotal td:last-child{text-align:right}.cathead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 9px}.cathead h3{margin:0;font:600 17px Georgia,serif;color:var(--deep)}.muted{color:var(--muted)}.footnote{font-size:11px;color:#8c978b;margin-top:12px}.mobilemenu{display:none}.empty{padding:22px;color:var(--muted)}@media(max-width:760px){.app{display:block}.side{width:100%;height:auto;padding:13px 15px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;border-right:0;border-bottom:1px solid #dce4d8}.brand{padding:0}.brand strong{font-size:21px}.brand small{display:none}.nav{display:flex;gap:4px}.nav button{padding:9px 11px;font-size:12px}.side-note{display:none}.main{padding:20px 13px 35px}.top h1{font-size:25px}.cards{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.dashboard{grid-template-columns:1fr}.panel{padding:16px}.donut{width:135px;height:135px}.donut:after{inset:24px}.search{margin-left:0;flex:1}.toolbar{gap:6px}.sheet{min-width:790px}} 
+
+@media (max-width: 980px) {
+ .side{width:190px;padding:20px 12px}
+ .main{padding:22px 18px 38px}
+ .cards{gap:10px}
+ .dashboard{grid-template-columns:1fr}
+}
+@media (max-width: 760px) {
+ .side{position:sticky;top:0;z-index:50;box-shadow:0 4px 15px #43513b0b}
+ .main{padding:18px 12px 30px}
+ .top{align-items:flex-start}
+ .save{font-size:10px;padding:7px 9px}
+ .top h1{font-size:24px}
+ .cards{grid-template-columns:1fr 1fr}
+ .stat{padding:14px}
+ .stat .value{font-size:20px}
+ .stat:last-child{grid-column:1/-1}
+ .dashboard{grid-template-columns:1fr}
+ .toolbar{position:sticky;top:58px;z-index:20;background:var(--bg);padding:7px 0}
+ .search{width:100%;max-width:none;order:5}
+ .tablebox{max-width:calc(100vw - 24px);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+ .sheet{min-width:920px}
+ .cathead{gap:8px}
+ #authScreen>div{padding:25px 20px}
+}
+@media (min-width:761px) and (max-width:1100px){
+ .side{width:180px}
+ .main{padding:22px 18px}
+ .dashboard{grid-template-columns:1fr}
+}
+</style></head><body>
+<div id="authScreen" style="position:fixed;inset:0;z-index:1000;background:#edf1e8;display:flex;align-items:center;justify-content:center;padding:20px">
+ <div style="width:min(100%,390px);background:#fff;border:1px solid #dfe7dc;border-radius:24px;padding:30px 25px;box-shadow:0 20px 60px #40544418">
+  <div style="text-align:center;font:600 29px Georgia,serif;color:#405444">little nest ♡</div>
+  <div style="text-align:center;color:#82947a;font-size:10px;letter-spacing:.14em;margin:5px 0 25px">YOUR PRIVATE LITTLE SPACE</div>
+  <div style="font:600 21px Georgia,serif;color:#405444;margin-bottom:5px">Welcome back 🌿</div>
+  <p style="color:#7d897d;font-size:13px;margin:0 0 20px">Log in to your mama & baby planner.</p>
+  <form id="loginForm">
+   <label style="display:block;color:#647363;font-size:12px;font-weight:600;margin-bottom:6px">Email</label>
+   <input id="loginEmail" type="email" autocomplete="username" required placeholder="Enter your account email" style="width:100%;padding:13px;border:1px solid #e1e8dd;border-radius:10px;margin-bottom:13px;outline-color:#82947a">
+   <label style="display:block;color:#647363;font-size:12px;font-weight:600;margin-bottom:6px">Password</label>
+   <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter password" style="width:100%;padding:13px;border:1px solid #e1e8dd;border-radius:10px;margin-bottom:17px;outline-color:#82947a">
+   <button id="loginButton" type="submit" style="width:100%;border:0;border-radius:11px;background:#405444;color:white;padding:13px;font-weight:700">Log in ♡</button>
+  </form>
+  <button id="forgotButton" style="display:block;margin:13px auto 0;border:0;background:transparent;color:#82947a;font-size:12px">Forgot password?</button>
+  <div id="authMessage" style="min-height:18px;text-align:center;color:#9a665d;font-size:12px;margin-top:12px"></div>
+ </div>
+</div>
+<div id="confirmModal" style="display:none;position:fixed;inset:0;z-index:1100;background:#1f2b2080;align-items:center;justify-content:center;padding:20px">
+ <div style="width:min(100%,350px);background:#fff;border-radius:18px;padding:23px;box-shadow:0 20px 60px #0002">
+  <div style="font:600 20px Georgia,serif;color:#405444;margin-bottom:8px">Delete this item?</div>
+  <p id="confirmText" style="font-size:13px;color:#7d897d;margin:0 0 20px">This action cannot be undone.</p>
+  <div style="display:flex;justify-content:flex-end;gap:8px">
+   <button type="button" id="cancelDelete" style="border:1px solid #e1e8dd;background:white;color:#647363;padding:10px 14px;border-radius:9px">Cancel</button>
+   <button type="button" id="confirmDelete" style="border:0;background:#a65f58;color:white;padding:10px 14px;border-radius:9px;font-weight:600">Delete</button>
+  </div>
+ </div>
+</div>
+<div class="app" id="mainApp" style="display:none">
+<aside class="side"><div class="brand"><strong>Little Nest 🤍</strong><small>mama & baby budget book</small></div><nav class="nav"><button class="active" data-view="home">⌂ &nbsp; Home</button><button data-view="checklist">▤ &nbsp; Checklist</button></nav><div class="side-note">A little planning today,<br>a softer landing tomorrow. 🌿</div></aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">YOUR LITTLE FAMILY PLANNER</div><h1 id="pageTitle">Home</h1></div><div style="display:flex;align-items:center;gap:8px"><div class="save" id="saveState">Connecting…</div><button id="logoutButton" class="pill">Log out</button></div></header>
+<section class="view active" id="home">
+<div class="cards">
+<div class="card stat"><div class="label">🧸 SMOL · BABY</div><div class="value" id="smolTotal">RM 0.00</div><small id="smolCount">0 items with expenses</small></div>
+<div class="card stat"><div class="label">🤎 MAMA</div><div class="value" id="mamaTotal">RM 0.00</div><small id="mamaCount">0 items with expenses</small></div>
+<div class="card stat"><div class="label">🌿 OVERALL EXPENSES</div><div class="value" id="allTotal">RM 0.00</div><small id="otherTotal">Including others: RM 0.00</small></div>
+</div>
+<div class="dashboard"><div class="panel"><h3>Expense breakdown</h3><div class="chart-wrap"><div class="donut" id="donut"></div><div class="legend"><div><i class="dot" style="background:#82947a"></i><span>Smol <b id="legendSmol">RM 0.00</b></span></div><div><i class="dot" style="background:#d9bd91"></i><span>Mama <b id="legendMama">RM 0.00</b></span></div><div><i class="dot" style="background:#dce4d8"></i><span>Others <b id="legendOther">RM 0.00</b></span></div></div></div><p class="footnote">Calculated live from the prices entered in your checklist.</p></div>
+<div class="panel"><h3>Shopping progress</h3><div class="progress-row"><span>Items purchased</span><b id="progressText">0%</b></div><div class="progress"><span id="progressBar"></span></div><div class="progress-row"><span id="doneText">0 completed / 0 listed</span></div><div style="height:1px;background:var(--line);margin:18px 0"></div><h3 style="font-size:15px;margin-bottom:8px">Budget snapshot</h3><div class="muted" style="font-size:12px">Set your target budget here</div><input id="budgetInput" type="number" min="0" step="0.01" placeholder="Enter budget (RM)" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin-top:8px"><div class="progress-row"><span>Budget remaining</span><b id="remaining">RM 0.00</b></div></div></div>
+</section>
+<section class="view" id="checklist"><div class="toolbar" id="filters"><button class="pill active" data-bucket="ALL">All</button><button class="pill" data-bucket="SMOL">🧸 Smol</button><button class="pill" data-bucket="MAMA">🤎 Mama</button><button class="pill" data-bucket="OTHERS">Others</button><input class="search" id="search" placeholder="Search items…"></div><div id="tables"></div><div class="footnote">Tip: tap any cell to edit. Changes are saved automatically in this browser. Price cells accept numbers (RM) only.</div></section>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://mugwmfydlttufchpazzk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LijSshMAz4FSBuDlKWGotA_4FlGXb4m";
+if (!window.supabase) {
+  document.getElementById("authMessage").textContent = "Supabase library could not load. Check your internet connection and refresh.";
+  throw new Error("Supabase JS library did not load");
+}
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+const seed = [{"name": "BABY CLOTHES", "bucket": "SMOL", "items": []}, {"name": "DIAPERING BABY", "bucket": "SMOL", "items": []}, {"name": "BABY CARE", "bucket": "SMOL", "items": []}, {"name": "BREASTFEEDING ESSENTIALS", "bucket": "SMOL", "items": []}, {"name": "BABY SLEEPING ESSENTIALS", "bucket": "SMOL", "items": []}, {"name": "WASHING ITEMS", "bucket": "SMOL", "items": []}, {"name": "BIG ITEMS", "bucket": "SMOL", "items": []}, {"name": "BARANG BERPANTANG MOMMY", "bucket": "MAMA", "items": []}, {"name": "OTHERS", "bucket": "OTHERS", "items": []}];
+const KEY='littleNestWorkbook_v1';
+let data=structuredClone(seed);
+let bucket='ALL', query='';
+async function loadCloudData(){
+ const {data:row,error}=await supabaseClient.from('little_nest_data').select('checklist,budget').eq('user_id',currentUser.id).maybeSingle();
+ if(error){
+   console.error("Little Nest data load failed:",error);
+   document.getElementById('authMessage').textContent='Login succeeded, but cloud data could not load: '+error.message;
+   document.getElementById('loginButton').disabled=false;
+   document.getElementById('loginButton').textContent='Log in ♡';
+   return;
+ }
+ if(row && row.checklist){data=row.checklist;document.getElementById('budgetInput').value=row.budget??'';}
+ else {
+   // New/cleared account: start from the intentionally blank template, not stale browser cache.
+   data=structuredClone(seed);
+   localStorage.removeItem(KEY);
+   document.getElementById('budgetInput').value='';
+   const {error:insertError}=await supabaseClient.from('little_nest_data').upsert({user_id:currentUser.id,checklist:data,budget:0},{onConflict:'user_id'});
+   if(insertError){console.error("Initial cloud save failed:",insertError);document.getElementById('authMessage').textContent='Login succeeded, but database setup needs checking: '+insertError.message;}
+ }
+ localStorage.setItem(KEY,JSON.stringify(data));
+ document.getElementById('mainApp').style.display='flex';document.getElementById('authScreen').style.display='none';
+ renderHome();if(document.getElementById('checklist').classList.contains('active'))renderTables();
+ document.getElementById('saveState').textContent='✓ Logged in';
+}
+async function syncCloud(){
+ if(!currentUser)return;
+ const budget=Number(document.getElementById('budgetInput').value||0);
+ try {
+   const {error}=await supabaseClient.from('little_nest_data').upsert({user_id:currentUser.id,checklist:data,budget,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   document.getElementById('saveState').textContent=error?'Sync error':'✓ Synced';
+   if(error)console.error("Little Nest sync failed:",error);
+ } catch(err) {
+   document.getElementById('saveState').textContent='Sync error';
+   console.error("Little Nest sync failed:",err);
+ }
+}
+function queueSync(){document.getElementById('saveState').textContent='Saving…';clearTimeout(saveTimer);saveTimer=setTimeout(syncCloud,500);}
+
+const money=n=>'RM '+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+function price(v){if(v===null||v===undefined||String(v).trim()==='')return 0;let n=Number(String(v).replace(/,/g,''));return Number.isFinite(n)?n:0}
+function allItems(){return data.flatMap(s=>s.items.map(x=>({...x,section:s.name,bucket:s.bucket})))}
+function totals(){let t={SMOL:0,MAMA:0,OTHERS:0},counts={SMOL:0,MAMA:0,OTHERS:0};data.forEach(s=>s.items.forEach(i=>{let p=price(i.price);t[s.bucket]+=p;if(p>0)counts[s.bucket]++}));return {t,counts}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));queueSync();renderHome()}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderHome(){let {t,counts}=totals(),sum=t.SMOL+t.MAMA+t.OTHERS;document.getElementById('smolTotal').textContent=money(t.SMOL);document.getElementById('mamaTotal').textContent=money(t.MAMA);document.getElementById('allTotal').textContent=money(sum);document.getElementById('otherTotal').textContent='Including others: '+money(t.OTHERS);document.getElementById('smolCount').textContent=counts.SMOL+' items with expenses';document.getElementById('mamaCount').textContent=counts.MAMA+' items with expenses';document.getElementById('legendSmol').textContent=money(t.SMOL);document.getElementById('legendMama').textContent=money(t.MAMA);document.getElementById('legendOther').textContent=money(t.OTHERS);let a=sum?100*t.SMOL/sum:0,b=sum?100*t.MAMA/sum:0;document.getElementById('donut').style.background=`conic-gradient(#82947a 0 ${a}%,#d9bd91 ${a}% ${a+b}%,#dce4d8 ${a+b}% 100%)`;let items=allItems(),done=items.filter(x=>x.status==='Purchased').length,pct=items.length?Math.round(done/items.length*100):0;document.getElementById('progressText').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';document.getElementById('doneText').textContent=done+' completed / '+items.length+' listed';let budget=price(document.getElementById('budgetInput').value);document.getElementById('remaining').textContent=money(budget-sum)}
+function renderTables(){
+ const host=document.getElementById('tables');host.innerHTML='';
+ data.forEach((s,si)=>{
+  if(bucket!=='ALL'&&bucket!==s.bucket)return;
+  const items=s.items.filter(i=>(String(i.item||'')+' '+String(i.brand||'')).toLowerCase().includes(query));
+  if(query && !items.length)return;
+  const total=items.reduce((n,i)=>n+price(i.price),0);
+  const wrap=document.createElement('div');
+  wrap.innerHTML=`<div class="cathead"><h3>${s.bucket==='SMOL'?'🧸':s.bucket==='MAMA'?'🤎':'🌿'} ${escapeHtml(s.name)}</h3><div style="display:flex;align-items:center;gap:10px"><span class="muted" style="font-size:12px">${money(total)}</span><button class="pill addRow" data-s="${si}">＋ Add item</button></div></div>
+  <div class="tablebox"><table class="sheet"><thead><tr><th style="width:42px">NO.</th><th>ITEM</th><th>BRAND</th><th>RECOMMENDED QTY</th><th>ACTUAL QTY</th><th>STATUS</th><th style="text-align:right">PRICE (RM)</th><th style="width:65px">ACTION</th></tr></thead><tbody>
+  ${items.map(i=>{let idx=s.items.indexOf(i);return `<tr>
+   <td class="num">${escapeHtml(i.no??idx+1)}</td>
+   <td><input class="iteminput" data-s="${si}" data-i="${idx}" data-f="item" value="${escapeHtml(i.item||'')}" placeholder="Enter item name"></td>
+   <td><input class="brandinput" data-s="${si}" data-i="${idx}" data-f="brand" value="${escapeHtml(i.brand||'')}" placeholder="Brand"></td>
+   <td><input class="qtyinput" data-s="${si}" data-i="${idx}" data-f="recommended" value="${escapeHtml(i.recommended||'')}" placeholder="e.g. 3 pcs"></td>
+   <td><input class="qtyinput" data-s="${si}" data-i="${idx}" data-f="actual" value="${escapeHtml(i.actual||'')}" placeholder="0"></td>
+   <td><select class="statusinput" data-s="${si}" data-i="${idx}" data-f="status" style="border:1px solid var(--line);border-radius:7px;padding:7px;background:white;color:var(--ink);min-width:115px"><option value="Not purchased" ${i.status!=='Purchased'?'selected':''}>Not purchased</option><option value="Purchased" ${i.status==='Purchased'?'selected':''}>Purchased</option></select></td>
+   <td><input class="priceinput" type="number" min="0" step="0.01" data-s="${si}" data-i="${idx}" data-f="price" value="${escapeHtml(i.price||'')}" placeholder="0.00"></td>
+   <td style="text-align:center"><button class="deleteRow" data-s="${si}" data-i="${idx}" title="Delete item" style="border:0;background:#f8eeec;color:#a65f58;border-radius:8px;padding:7px 10px">Delete</button></td>
+  </tr>`}).join('')}
+  <tr class="subtotal"><td colspan="6">SECTION TOTAL</td><td style="text-align:right">${money(total)}</td><td></td></tr>
+  </tbody></table></div>`;
+  host.appendChild(wrap);
+ });
+ if(!host.children.length)host.innerHTML='<div class="panel empty">No matching items found.</div>';
+ host.querySelectorAll('input[data-f],select[data-f]').forEach(el=>el.addEventListener('change',e=>{
+  const x=e.target,si=Number(x.dataset.s),ii=Number(x.dataset.i),field=x.dataset.f;
+  if(!data[si]||!data[si].items[ii])return;
+  data[si].items[ii][field]=x.value;save();renderTables();
+ }));
+ host.querySelectorAll('.addRow').forEach(btn=>btn.addEventListener('click',()=>{
+  const si=Number(btn.dataset.s),items=data[si].items;
+  items.push({no:items.length+1,item:'',brand:'',recommended:'',actual:'',status:'Not purchased',price:''});
+  save();renderTables();
+  const last=host.querySelector(`input[data-s="${si}"][data-f="item"]:last-of-type`);
+  if(last)last.focus();
+ }));
+ host.querySelectorAll('.deleteRow').forEach(btn=>btn.addEventListener('click',()=>askDelete(Number(btn.dataset.s),Number(btn.dataset.i))));
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));document.getElementById('pageTitle').textContent=b.dataset.view==='home'?'Home':'Checklist';if(b.dataset.view==='checklist')renderTables()}));
+document.querySelectorAll('[data-bucket]').forEach(b=>b.addEventListener('click',()=>{bucket=b.dataset.bucket;document.querySelectorAll('[data-bucket]').forEach(x=>x.classList.toggle('active',x===b));renderTables()}));
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value.toLowerCase();renderTables()});
+document.getElementById('budgetInput').addEventListener('input',e=>{renderHome();queueSync()});
+function askDelete(si,ii){pendingDelete={si,ii};document.getElementById('confirmText').textContent='“'+data[si].items[ii].item+'” will be permanently removed from your checklist.';document.getElementById('confirmModal').style.display='flex'}
+document.getElementById('cancelDelete').addEventListener('click',()=>{pendingDelete=null;document.getElementById('confirmModal').style.display='none'});
+function confirmDeleteItem(){
+ const modal=document.getElementById('confirmModal');
+ const target=pendingDelete;
+ if(!target){modal.style.display='none';return;}
+ const {si,ii}=target;
+ if(!data[si] || !data[si].items || !data[si].items[ii]){
+   pendingDelete=null;modal.style.display='none';
+   document.getElementById('saveState').textContent='Item not found — refresh checklist';
+   return;
+ }
+ data[si].items.splice(ii,1);
+ data[si].items.forEach((item,index)=>item.no=index+1);
+ pendingDelete=null;
+ modal.style.display='none';
+ localStorage.setItem(KEY,JSON.stringify(data));
+ renderTables();
+ renderHome();
+ queueSync();
+}
+document.getElementById('confirmDelete').addEventListener('click',function(e){
+ e.preventDefault();e.stopPropagation();confirmDeleteItem();
+},true);
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=document.getElementById('loginButton'), msg=document.getElementById('authMessage');
+ button.disabled=true;button.textContent='Logging in…';msg.textContent='';
+ try {
+   const email=document.getElementById('loginEmail').value.trim();
+   const password=document.getElementById('loginPassword').value;
+   const {data:res,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   currentUser=res.user;
+   await loadCloudData();
+ } catch(err) {
+   console.error("Little Nest login failed:",err);
+   msg.textContent=err.message || 'Login failed. Please try again.';
+   button.disabled=false;button.textContent='Log in ♡';
+ }
+});
+document.getElementById('forgotButton').addEventListener('click',async()=>{let email=document.getElementById('loginEmail').value.trim();if(!email){document.getElementById('authMessage').textContent='Enter your account email first.';return;}let {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.href});document.getElementById('authMessage').style.color=error?'#9a665d':'#587b59';document.getElementById('authMessage').textContent=error?error.message:'Password reset email sent.'});
+document.getElementById('logoutButton').addEventListener('click',async()=>{await supabaseClient.auth.signOut();currentUser=null;document.getElementById('mainApp').style.display='none';document.getElementById('authScreen').style.display='flex';document.getElementById('loginPassword').value=''});
+(async()=>{
+ try {
+   const {data:{session},error}=await supabaseClient.auth.getSession();
+   if(error) throw error;
+   if(session){currentUser=session.user;await loadCloudData();}
+   else{document.getElementById('saveState').textContent='Log in to sync';}
+ } catch(err) {
+   console.error("Session check failed:",err);
+   document.getElementById('authMessage').textContent='Could not connect to Supabase: '+(err.message||'Please refresh.');
+ }
+})();
+</script></body></html>
